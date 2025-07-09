@@ -1,0 +1,12 @@
+# Ignore Simulink build and cache folders
+slprj/
+
+# Ignore Simulink Cache files
+*.slxc
+*.autosave
+*.slx~
+*.mdl~
+
+# Ignore temporary files
+*.mex*
+*.bak
