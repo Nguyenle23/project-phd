@@ -1,0 +1,35 @@
+Diving cycle (output: velocity-m/s and acceleration-m/s^2) -> Vehicle Dynamics Model (Force rolling resistance, Force gravity, Force acceleration, Force aerodynamic drag, output: P_elec_kW) -> EMS (matlab function, output 2 nhánh: P_fc_cmd_kW and P_batt_cmd_kW)
+
+Nhánh 1 EMS (P_fc_cmd_kW) -> Gain (1/1000, output: P_fc_cmd_W) -> Sum -> PI Controller (output: I_fc_req) -> Saturation (0, 600) -> Fuel cell model (Voltage source: 315V, Rconc = Ract = 0.02ohm, Rohmic = 0.015ohm, output: I_fc_out_A, V_fc_out_V, P_fc_out_W, Fuel Consumption)-> Sum
+
+Fuel consumption = (370 * 2.016) / (2 * 96485) * I_fc_out_A (không biết unit là gì)
+
+Nhánh 2 EMS (P_batt_cmd_kW) -> Gain (1/1000, output: P_batt_cmd_W) -> Sum1 -> PI Controller1 (output: I_batt_req) -> Saturation (80, -16) -> Battery model (input soc_constant = 60, I_batt_req, 96s4p, capacitor 1 cell: 3.7V, có lookup table SoC - Voltage LUT NCR20700B2, Current - SoC - Resis LUT NCR20700B , output: I_batt_out_A, V_batt_out_V, P_batt_out_W, SOC_out)-> Sum1
+
+
+I_batt_req $\rightarrow$ [Gain: 1/3600] $\rightarrow$ [Gain: 1/16] $\rightarrow$ [Integrator] $\rightarrow$ [Sum: -] $\leftarrow$ SOC_batt_in(Đầu ra của Sum chính là SOC_batt_out)
+
+[Vehicle Dynamics P_elec (kW)] ---> (u1) [2-D Lookup Table] (Output: kW) ---> [Gain 1000] ---> (Watts) ---> [Sum]... ^ | [Battery SOC (0-1)] -----------------> (u2)
+
+
+[Vehicle Dynamics P_elec (kW)] ---------------------+---------------------> (+) [SUM]
+                                                    |                        (-)
+                                                    v                         ^
+[Battery SOC] --> (u2) [2-D Lookup Table] (u1) -----+                         |
+                              |                                               |
+                              +---> [Gain 1000] ---> [FC Controller]          |
+                              |                                               |
+                              +-----------------------------------------------+
+                                                      |
+                                                      v
+                                            (P_batt_cmd_kW)
+                                                      |
+                                                [Gain 1000]
+                                                      |
+                                                      v
+                                             [Battery PI Controller]
+
+
+Mô hình Fuel Cell (PEMFC)Loại mô hình: Mạch tương đương đơn giản (Simple Equivalent Circuit).Điện áp nguồn ($V_{source}$): 315 V (Điện áp hở mạch OCV).Tổng trở nội ($R_{total}$): 0.055 $\Omega$.Chi tiết: $R_{conc} = 0.02$, $R_{act} = 0.02$, $R_{ohmic} = 0.07$.Số lượng Cell: 370 cell (Dùng để tính tiêu thụ H2 theo định luật Faraday).Giới hạn dòng điện (Saturation): 0 đến 600 A.
+
+Mô hình Battery (Pin Li-ion)Loại Cell: Panasonic NCR20700B.Cấu hình Pack: 96s4p (96 cell nối tiếp, 4 nhánh song song).Dung lượng (Capacity):1 Cell: 4.0 Ah.Cả Pack ($Q_{pack}$): 16.0 Ah (Đây là con số quan trọng nhất khi tính SOC).Điện áp danh định ($V_{nom}$): Khoảng 345.6 V (tính theo 3.6V/cell).Điện trở nội ($R_{int}$):Trong Script DP: Bạn đang gán cứng 0.03 $\Omega$/cell.Trong Simulink: Bạn đang dùng Lookup Table 2D (hoặc gán cứng tương đương pack là $0.72 \Omega$ để test).Giới hạn dòng điện: Đã mở rộng ra khoảng [-500, 500] (hoặc [-300, 300]) để bộ PI không bị bão hòa.
