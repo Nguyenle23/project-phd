@@ -1,0 +1,62 @@
+Checking data dimensions...
+  t_sim size: [1000001 x 1]
+  I_fc_sim size: [1000001 x 1]
+Data loaded successfully! Total time points: 1000001
+
+=================================================
+     KẾT QUẢ ĐÁNH GIÁ EMS - ARTEMIS URBAN CYCLE
+=================================================
+1. TỔNG QUAN:
+   - Thời gian chạy:      1000.00 (s) = 16.67 (phút)
+   - Tổng H2 tiêu thụ:    475.2367 (grams) <--- METRIC KINH TẾ QUAN TRỌNG NHẤT
+   - H2 tiêu thụ/km:      97.5845 (g/km) (chu trình 4.87km)
+   - Tương đương:         9.7585 (kg H2/100km)
+2. HIỆU SUẤT:
+   - Hiệu suất trung bình: 63.15 (%)
+   - Hiệu suất max:        67.91 (%)
+   - Công suất trung bình: 36.01 (kW)
+   - Công suất max:        114.00 (kW)
+   - Tổng năng lượng:      10.00 (kWh)
+3. ĐỘ BỀN (STRESS):
+   - Biến thiên dòng Max:  44.31 (A/s)
+   - Dòng điện TB:         122.94 (A)
+   - Dòng điện Max:        424.97 (A)
+   - Số lần vượt ngưỡng:   11472 lần (>40A/s)
+4. ĐÁNH GIÁ CHẤT LƯỢNG EMS:
+   >>> CẦN CẢI THIỆN: Xem xét lại thuật toán EMS.
+=================================================
+
+=== FUEL CELL CHARACTERISTICS REPORT ===
+1. Dải điện áp hoạt động: 268.25 V (Max Load) <-> 314.91 V (Idle)
+2. Điểm hiệu suất cao nhất: 63.26 % tại dòng 119.2 A
+3. Sụt áp tối đa: 46.65 V
+==========================================
+=== PHÂN TÍCH VÙNG TỐI ƯU ===
+Hiệu suất cao nhất: 63.34 %
+Ngưỡng tối ưu (90% đỉnh): 57.01 %
+=> Vùng công suất tối ưu nên hoạt động: 5.47 kW đến 88.18 kW
+P_opt_min = 13.5379
+P_opt_max = 13.5379
+
+
+==================================================
+     KẾT QUẢ ĐÁNH GIÁ BATTERY (96s4p - NCR20700B)
+==================================================
+1. TRẠNG THÁI SOC (CHARGE SUSTAINING):
+   - SoC Đầu:      60.00 %
+   - SoC Cuối:     59.37 %
+   - Chênh lệch:   -0.63 %
+   => Đánh giá: TỐT (Cân bằng năng lượng ổn).
+2. MỨC ĐỘ HOẠT ĐỘNG (STRESS):
+   - Dòng RMS:     43.00 A
+   - C-rate Max:   5.00 C (Xả) | -2.50 C (Sạc)
+   - Số Cycle:     0.3089 vòng (trong 1000 giây)
+3. HIỆU SUẤT & TỔN HAO:
+   - Tổng Xả:      1.524 kWh
+   - Tổng Sạc:     1.858 kWh
+   - Nhiệt tỏa ra: 0.370 kWh (369.8 Wh)
+   - Hiệu suất:    89.07 % (Round-trip)
+4. NHIỆT ĐỘ (THERMAL):
+   - Max Temp:     62.55 °C
+   - Tăng nhiệt:   +35.55 °C
+==================================================
